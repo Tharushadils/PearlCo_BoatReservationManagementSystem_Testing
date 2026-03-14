@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="788.0" prefWidth="1530.0" styleClass="workspace" stylesheets="@css/theme.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.pearlco.boatreservation.controller.ReservationController">
+    <left>
+        <VBox prefWidth="260.0" styleClass="sidebar">
+            <children>
+                <VBox alignment="CENTER_LEFT" prefHeight="700.0" prefWidth="260.0" spacing="10" styleClass="sidebar-header">
+                    <ImageView fitHeight="40" fitWidth="180" pickOnBounds="true" preserveRatio="true">
+                        <image><Image url="@assests/mainlogon.png" /></image>
+                        <VBox.margin><Insets left="85.0" top="-10.0" /></VBox.margin>
+                    </ImageView>
+                    <VBox prefHeight="535.0" prefWidth="260.0" spacing="5" styleClass="nav-container" VBox.vgrow="ALWAYS">
+                        <padding><Insets top="20" /></padding>
+                        <Button onAction="#handleDashboard" styleClass="nav-btn" text="Dashboard" />
+                        <Button onAction="#handleBookNow" styleClass="nav-btn, nav-primary" text="Book now" />
+                        <Button onAction="#handleReservations" text="Reservations">
+                            <styleClass><String fx:value="nav-btn" /><String fx:value="nav-active" /></styleClass>
+                        </Button>
+                        <Button onAction="#handleCustomers" styleClass="nav-btn" text="Customers" />
+                        <Button onAction="#handlePayments" styleClass="nav-btn" text="Payments" />
+                        <Button onAction="#handleRefunds" styleClass="nav-btn" text="Refunds" />
+                        <Button onAction="#handleTimeSlots" styleClass="nav-btn" text="Time Slot" />
+                        <Button onAction="#handleSouvenirs" styleClass="nav-btn" text="Souvenirs" />
+                        <Button onAction="#handleStocks" styleClass="nav-btn" text="Stock" />
+                        <Button onAction="#handleReports" styleClass="nav-btn" text="Report" />
+                        <Separator styleClass="nav-separator" />
+                        <Button onAction="#handleSettings" styleClass="nav-btn" text="Settings" />
+                        <Button onAction="#handleLogout" styleClass="nav-btn, nav-logout" text="Logout" />
+                    </VBox>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+    <top>
+        <HBox styleClass="top-bar">
+            <VBox><children><Label styleClass="page-title" text="Manage Reservations" /><Label styleClass="page-breadcrumb" text="bookings / reservations" /></children></VBox>
+        </HBox>
+    </top>
+    <center>
+        <HBox spacing="30">
+            <padding><Insets bottom="30" left="30" right="30" top="30" /></padding>
+            <VBox maxWidth="458.0" prefWidth="458.0" spacing="20" styleClass="card">
+                <Label styleClass="card-header" text="Reservation Details" />
+                <VBox spacing="15">
+                    <VBox spacing="5"><Label styleClass="form-label" text="RESERVATION ID" /><TextField fx:id="txtResId" editable="false" prefHeight="44.0" styleClass="input-field-readonly" /></VBox>
+                    <VBox spacing="5"><Label styleClass="form-label" text="CUSTOMER ID" /><TextField fx:id="txtCustomerId" prefHeight="44.0" promptText="C001" styleClass="input-field" /></VBox>
+                    <VBox spacing="5"><Label styleClass="form-label" text="SLOT ID" /><TextField fx:id="txtSlotId" prefHeight="44.0" promptText="S001" styleClass="input-field" /></VBox>
+                    <VBox spacing="5"><Label styleClass="form-label" text="DATE" /><DatePicker fx:id="dtpDate" maxWidth="Infinity" prefHeight="44.0" styleClass="input-field" /></VBox>
+                    <VBox spacing="5"><Label styleClass="form-label" text="STATUS" /><TextField fx:id="txtStatus" editable="false" styleClass="input-field" text="Pending" /></VBox>
+                </VBox>
+                <Region VBox.vgrow="ALWAYS" />
+                <Button onAction="#btnProceedToBillOnAction" maxWidth="Infinity" styleClass="btn-update" text="PROCEED TO BILL" />
+                <Button onAction="#btnClearOnAction" maxWidth="Infinity" style="-fx-background-color: transparent; -fx-border-color: #cbd5e1; -fx-border-radius: 5;" text="Clear Fields" />
+            </VBox>
+            <VBox spacing="15" styleClass="card" HBox.hgrow="ALWAYS">
+                <TableView fx:id="tblReservations" styleClass="modern-table" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" prefWidth="100.0" text="Res ID" />
+                        <TableColumn fx:id="colCust" prefWidth="150.0" text="Customer" />
+                        <TableColumn fx:id="colSlot" prefWidth="150.0" text="Slot" />
+                        <TableColumn fx:id="colDate" prefWidth="120.0" text="Date" />
+                        <TableColumn fx:id="colStatus" prefWidth="120.0" text="Status" />
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

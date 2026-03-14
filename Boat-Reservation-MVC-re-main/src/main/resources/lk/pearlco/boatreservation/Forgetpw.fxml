@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="788.0" prefWidth="1200.0" styleClass="auth-container" stylesheets="@css/theme.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+   
+   <!-- Background Image Placeholder -->
+   <ImageView fitHeight="788.0" fitWidth="1210" opacity="0.3" preserveRatio="false">
+      <image><Image url="@assests/maritime-bg.jpg" /></image>
+   </ImageView>
+
+   <!-- Frosted Card -->
+   <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="450.0" spacing="30.0" styleClass="login-card" stylesheets="@css/theme.css">
+      <children>
+         <!-- Branding Section -->
+         <VBox alignment="CENTER" spacing="10.0">
+            <ImageView fitHeight="100.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true">
+               <image><Image url="@assests/mainlogon.png" /></image>
+            </ImageView>
+            <Label styleClass="brand-title" text="GIN GAN IWURA" />
+            <Label styleClass="brand-subtitle" text="MARITIME RESERVATION PORTAL" />
+         </VBox>
+         
+         <!-- Lockout Message -->
+         <VBox alignment="CENTER" spacing="10.0">
+            <Label style="-fx-text-fill: red;" styleClass="card-header" text="Access Denied" />
+            <Label style="-fx-text-alignment: center; -fx-text-fill: #64748b; -fx-font-size: 13px;" text="If you are the owner/manager please contact Pearl Corporation to unlock the system safely." wrapText="true" />
+            <Label style="-fx-text-alignment: center; -fx-text-fill: #64748b; -fx-font-size: 13px;" text="If you are a booking clerk of Gin Gan Iwura please contact manager." wrapText="true" />
+         </VBox>
+         
+         <!-- Footer -->
+         <Label style="-fx-text-fill: #94a3b8; -fx-font-size: 11px;" text="© PEARL CORPORATION SECURITY" />
+      </children>
+   </VBox>
+</StackPane>

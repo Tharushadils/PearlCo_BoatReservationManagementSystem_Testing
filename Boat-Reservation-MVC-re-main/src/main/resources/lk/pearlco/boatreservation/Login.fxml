@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Added fx:controller here -->
+<StackPane fx:id="rootPane" prefHeight="780.0" prefWidth="1200.0" styleClass="auth-container" stylesheets="@css/theme.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.pearlco.boatreservation.controller.LoginController">
+   
+   <!-- Background Image Placeholder -->
+   <ImageView fitHeight="788.0" fitWidth="1210" opacity="0.3" preserveRatio="false">
+      <image><Image url="@assests/maritime-bg.jpg" /></image>
+   </ImageView>
+
+   <!-- Frosted Card -->
+   <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="450.0" spacing="30.0" styleClass="login-card" stylesheets="@css/theme.css">
+      <children>
+         <VBox alignment="CENTER" spacing="10.0" stylesheets="@css/theme.css">
+            <ImageView fitHeight="100.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true">
+               <image><Image url="@assests/mainlogon.png" /></image>
+            </ImageView>
+            <Label styleClass="brand-title" text="GIN GAN IWURA" />
+            <Label styleClass="brand-subtitle" text="MARITIME RESERVATION PORTAL" />
+         </VBox>
+         
+         <VBox spacing="15.0" stylesheets="@css/theme.css">
+            <!-- Added fx:id here -->
+            <TextField fx:id="txtUsername" promptText="Username" styleClass="auth-input" />
+            <PasswordField fx:id="txtPassword" promptText="Password" styleClass="auth-input" />
+         </VBox>
+         
+         <!-- Added onAction here -->
+         <Button fx:id="btnAccess" maxWidth="Infinity" onAction="#btnAccessOnAction" styleClass="btn-primary-auth" stylesheets="@css/theme.css" text="ACCESS SYSTEM" />
+         <Label style="-fx-text-fill: #94a3b8; -fx-font-size: 11px;" stylesheets="@css/theme.css" text="© PEARL CORPORATION SECURITY" />
+      </children>
+   </VBox>
+</StackPane>

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="900.0" prefWidth="1600.0" styleClass="workspace" stylesheets="@css/theme.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.pearlco.boatreservation.controller.AddReservationsController">
+   
+   <!-- LEFT SIDEBAR -->
+   <left>
+      <VBox prefWidth="260.0" styleClass="sidebar">
+         <children>
+            <VBox alignment="CENTER_LEFT" maxHeight="-Infinity" prefHeight="682.0" prefWidth="238.0" spacing="10" styleClass="sidebar-header">
+                <ImageView fitHeight="40" fitWidth="180" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@assests/mainlogon.png" /> 
+                    </image>
+                    <VBox.margin>
+                        <Insets left="85.0" top="-10.0" />
+                    </VBox.margin>
+                </ImageView>
+               <VBox maxHeight="-Infinity" prefHeight="535.0" prefWidth="260.0" spacing="5" styleClass="nav-container" VBox.vgrow="ALWAYS">
+                   <padding><Insets top="20" /></padding>
+                   <Button onAction="#handleDashboard" styleClass="nav-btn" text="Dashboard" />
+                   <Button onAction="#handleBookNow" text="Book now">
+                     <styleClass><String fx:value="nav-btn" /><String fx:value="nav-primary" /><String fx:value="nav-active" /></styleClass>
+                   </Button>
+                   <Button onAction="#handleReservations" styleClass="nav-btn" text="Reservations" />
+                   <Button onAction="#handleCustomers" styleClass="nav-btn" text="Customers" />
+                   <Button onAction="#handlePayments" styleClass="nav-btn" text="Payments" />
+                   <Button onAction="#handleRefunds" styleClass="nav-btn" text="Refunds" />
+                   <Button onAction="#handleTimeSlots" styleClass="nav-btn" text="Time Slot" />
+                   <Button onAction="#handleSouvenirs" styleClass="nav-btn" text="Souvenirs" />
+                   <Button onAction="#handleStocks" styleClass="nav-btn" text="Stock" />
+                   <Button onAction="#handleReports" styleClass="nav-btn" text="Report" />
+                   <Separator styleClass="nav-separator" />
+                   <Button onAction="#handleSettings" styleClass="nav-btn" text="Settings" />
+                   <Button onAction="#handleLogout" styleClass="nav-btn, nav-logout" text="Logout" />
+               </VBox>
+            </VBox>
+         </children>
+      </VBox>
+   </left>
+   
+   <!-- TOP BAR -->
+   <top>
+      <HBox styleClass="top-bar">
+         <VBox>
+            <children>
+               <Label styleClass="page-title" text="Reservation Control" />
+               <Label styleClass="page-breadcrumb" text="Add New Booking" />
+            </children>
+         </VBox>
+      </HBox>
+   </top>
+
+   <!-- CENTER CONTENT -->
+   <center>
+      <HBox alignment="CENTER" VBox.vgrow="ALWAYS">
+         <padding><Insets bottom="30" left="30" right="30" top="30" /></padding>
+         
+         <VBox maxWidth="900.0" prefHeight="706.0" prefWidth="811.0" spacing="20.0" styleClass="card">
+            <padding><Insets bottom="40.0" left="40.0" right="40.0" top="30.0" /></padding>
+            
+            <Label styleClass="card-header" text="New Booking Details" />
+            
+            <GridPane hgap="20" vgap="15">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" percentWidth="50" />
+                  <ColumnConstraints hgrow="SOMETIMES" percentWidth="50" />
+               </columnConstraints>
+               
+               <!-- Row 0: Customer ID & Search -->
+               <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                  <Label styleClass="form-label" text="CUSTOMER ID(PASSPORT OR NIC)" />
+                  <HBox spacing="10">
+                     <TextField fx:id="txtCustId"  promptText="Enter ID" styleClass="input-field" HBox.hgrow="ALWAYS" />
+                     <Button fx:id="btnSearch" onAction="#btnSearchOnAction" styleClass="btn-update" text="Search" />
+                  </HBox>
+               </VBox>
+               
+               <!-- Row 1: Name -->
+               <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                  <Label styleClass="form-label" text="NAME" />
+                  <TextField fx:id="txtName" editable="false" promptText="Auto-filled or Manual" styleClass="input-field" />
+               </VBox>
+               
+               <!-- Row 2: Email -->
+               <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                  <Label styleClass="form-label" text="EMAIL" />
+                  <TextField fx:id="txtEmail" editable="false" promptText="email@example.com" styleClass="input-field" />
+               </VBox>
+               
+               <!-- Row 2: Phone -->
+               <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                  <Label styleClass="form-label" text="PHONE" />
+                  <TextField fx:id="txtPhone" editable="false" promptText="07X..." styleClass="input-field" />
+               </VBox>
+               
+               <!-- Row 3: Address (Full Width) -->
+               <VBox spacing="5" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="2">
+                  <Label styleClass="form-label" text="ADDRESS(CITY)" />
+                  <TextField fx:id="txtAddress" editable="false" promptText="City, Street..." styleClass="input-field" />
+               </VBox>
+
+               <!-- Separator -->
+               <VBox GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3">
+                  <Separator style="-fx-padding: 5 0;" />
+                  <Label style="-fx-font-size: 12px; -fx-text-fill: #718096;" text="Reservation Details" />
+               </VBox>
+               
+               <!-- Row 4: Date -->
+               <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="4">
+                  <Label styleClass="form-label" text="RESERVATION DATE" />
+                  <DatePicker fx:id="dateRes" prefHeight="44.0" promptText="Select Date" styleClass="input-field" />
+               </VBox>
+               
+               <!-- Row 4: Slot ID -->
+               <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                  <Label styleClass="form-label" text="SLOT ID" />
+                  <TextField fx:id="txtSlotId" promptText="Enter Time Slot ID" styleClass="input-field" />
+               </VBox>
+
+               <!-- Row 5: Res ID -->
+               <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="5">
+                  <Label styleClass="form-label" text="RESERVATION ID" />
+                  <TextField fx:id="txtResId" editable="false" promptText="Auto-Generated" styleClass="input-field-readonly" />
+               </VBox>
+               
+               <!-- Row 5: Status -->
+               <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                  <Label styleClass="form-label" text="STATUS" />
+                  <TextField fx:id="txtStatus" editable="false" styleClass="input-field-readonly" text="Pending" />
+               </VBox>
+               
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+            </GridPane>
+            
+            <Region VBox.vgrow="ALWAYS" />
+            <Separator />
+
+             <HBox alignment="CENTER_RIGHT" spacing="15">
+                 <Region HBox.hgrow="ALWAYS" />
+                 <Button fx:id="btnBack" onAction="#btnBackOnAction" styleClass="btn-update" text="BACK" />
+
+                 <Button fx:id="btnClear" onAction="#btnClearOnAction" styleClass="btn-update" text="CLEAR" />
+
+                 <Button fx:id="btnSave" onAction="#btnSaveOnAction" styleClass="btn-primary-auth" text="SAVE RESERVATION" />
+             </HBox>
+            <HBox.margin>
+               <Insets top="-25.0" />
+            </HBox.margin>
+         </VBox>
+         <BorderPane.margin><Insets bottom="55.0" /></BorderPane.margin>
+      </HBox>
+   </center>
+</BorderPane>

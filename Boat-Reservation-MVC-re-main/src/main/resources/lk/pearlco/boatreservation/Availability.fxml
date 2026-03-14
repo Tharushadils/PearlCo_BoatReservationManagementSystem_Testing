@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="900.0" prefWidth="1600.0" styleClass="workspace" stylesheets="@css/theme.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.pearlco.boatreservation.controller.AvailabilityController">
+   
+   <left>
+      <VBox prefWidth="260.0" styleClass="sidebar">
+         <children>
+            <VBox alignment="CENTER_LEFT" prefHeight="700.0" prefWidth="260.0" spacing="10" styleClass="sidebar-header">
+               <ImageView fitHeight="40" fitWidth="180" pickOnBounds="true" preserveRatio="true">
+                  <image><Image url="@assests/mainlogon.png" /></image>
+                  <VBox.margin><Insets left="85.0" top="-10.0" /></VBox.margin>
+               </ImageView>
+               <VBox prefHeight="535.0" prefWidth="260.0" spacing="5" styleClass="nav-container" VBox.vgrow="ALWAYS">
+                  <padding><Insets top="20" /></padding>
+                  <Button onAction="#handleDashboard" styleClass="nav-btn" text="Dashboard" />
+                  <Button onAction="#handleBookNow" text="Book now">
+                     <styleClass><String fx:value="nav-btn" /><String fx:value="nav-primary" /><String fx:value="nav-active" /></styleClass>
+                  </Button> 
+                  <Button onAction="#handleReservations" styleClass="nav-btn" text="Reservations" />
+                  <Button onAction="#handleCustomers" styleClass="nav-btn" text="Customers" />
+                  <Button onAction="#handlePayments" styleClass="nav-btn" text="Payments" />
+                  <Button onAction="#handleRefunds" styleClass="nav-btn" text="Refunds" />
+                  <Button onAction="#handleTimeSlots" styleClass="nav-btn" text="Time Slot" />
+                  <Button onAction="#handleSouvenirs" styleClass="nav-btn" text="Souvenirs" />
+                  <Button onAction="#handleStocks" styleClass="nav-btn" text="Stock" />
+                  <Button onAction="#handleReports" styleClass="nav-btn" text="Report" />
+                  <Separator styleClass="nav-separator" />
+                  <Button onAction="#handleSettings" styleClass="nav-btn" text="Settings" />
+                  <Button onAction="#handleLogout" styleClass="nav-btn, nav-logout" text="Logout" />
+               </VBox>
+            </VBox>
+         </children>
+      </VBox>
+   </left>
+
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="20" styleClass="top-bar">
+         <VBox>
+            <Label styleClass="page-title" text="Check Availability" />
+            <Label styleClass="page-breadcrumb" text="Operations / Scheduling" />
+         </VBox>
+         <Region HBox.hgrow="ALWAYS" />
+      </HBox>
+   </top>
+   
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background: transparent;">
+         <content>
+            <VBox spacing="30">
+               <padding><Insets bottom="40" left="40" right="40" top="30" /></padding>
+               <HBox spacing="30">
+                  <!-- Left: Search Form -->
+                  <VBox prefWidth="450.0" spacing="20" styleClass="card">
+                     <Label styleClass="card-header" text="Search Parameters" />
+                     <VBox spacing="18">
+                        <VBox spacing="5">
+                           <Label styleClass="form-label" text="DEPARTURE DATE" />
+                           <DatePicker fx:id="dateDeparture" maxWidth="Infinity" styleClass="input-field" />
+                        </VBox>
+                        <VBox spacing="5">
+                           <Label styleClass="form-label" text="TOTAL PASSENGERS" />
+                           <ComboBox fx:id="cmbPassengers" maxWidth="Infinity" styleClass="input-field" />
+                        </VBox>
+                        <VBox spacing="5">
+                           <Label styleClass="form-label" text="ALLOCATION SLOT" />
+                           <ComboBox fx:id="cmbSlot" maxWidth="Infinity" styleClass="input-field" />
+                        </VBox>
+                        <Button fx:id="btnScan" maxWidth="Infinity" onAction="#btnScanOnAction" styleClass="btn-primary-auth" text="RUN SCAN" />
+                     </VBox>
+                  </VBox>
+                  
+                  <!-- Right: Results -->
+                  <VBox spacing="20" styleClass="card" HBox.hgrow="ALWAYS">
+                     <Label styleClass="card-header" text="Scan Results" />
+                     <VBox alignment="CENTER" spacing="15" style="-fx-background-color: #f8fafc; -fx-background-radius: 12; -fx-padding: 30;" VBox.vgrow="ALWAYS">
+                        <Label fx:id="lblResultTitle" style="-fx-text-fill: #334155; -fx-font-size: 24px; -fx-font-weight: 800;" text="SYSTEM READY" />
+                        <Label fx:id="lblResultDesc" style="-fx-text-fill: #64748b;" text="Enter details to query maritime database." />
+                        <Button fx:id="btnProceed" onAction="#btnProceedOnAction" prefWidth="250.0" styleClass="btn-primary-auth" text="PROCEED TO BOOKING" visible="false" />
+                     </VBox>
+                  </VBox>
+               </HBox>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>
